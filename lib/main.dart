@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:photo_edit/pages/edit_library/edit_library_binding.dart';
+import 'package:photo_edit/pages/edit_library/edit_library_view.dart';
 import 'package:photo_edit/pages/edit_long/edit_long_binding.dart';
+import 'package:photo_edit/pages/edit_long/edit_long_box.dart';
 import 'package:photo_edit/pages/edit_long/edit_long_view.dart';
 import 'package:styled_widget/styled_widget.dart';
 import '../pages/photo_editor_tab/photo_editor_tab_binding.dart';
@@ -76,7 +79,7 @@ class MyApp extends StatelessWidget {
                 backgroundColor: Colors.white,
               )
           ),
-          initialRoute: '/photo_editor_tab',
+          initialRoute: '/',
           getPages: PEdit,
         );
       },
@@ -85,6 +88,14 @@ class MyApp extends StatelessWidget {
 }
 
 List<GetPage<dynamic>> PEdit = [
+  GetPage(
+    name: '/',
+    page: () => EditLibraryView(),
+    binding: EditLibraryBinding(),
+    transition: Transition.cupertino,
+    popGesture: true,
+    preventDuplicates: false,
+  ),
   GetPage(
     name: '/photo_editor_tab',
     page: () => PhotoEditorTabView(),
@@ -97,6 +108,13 @@ List<GetPage<dynamic>> PEdit = [
     name: '/edit_home',
     page: () => EditHomeView(),
     binding: EditHomeBinding(),
+    transition: Transition.cupertino,
+    popGesture: true,
+    preventDuplicates: false,
+  ),
+  GetPage(
+    name: '/edit_long_box',
+    page: () => EditLongBox(),
     transition: Transition.cupertino,
     popGesture: true,
     preventDuplicates: false,

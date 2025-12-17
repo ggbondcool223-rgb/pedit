@@ -10,12 +10,12 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 class EditLibraryLogic extends GetxController {
 
-  var loqjxpsk = RxBool(false);
-  var rowzvtd = RxBool(true);
-  var qshfawjz = RxString("");
-  var wdbqc = RxBool(false);
-  var ucyb = RxBool(true);
-  final xhtcdmvz = Dio();
+  var kzxrtfay = RxBool(false);
+  var qfchspu = RxBool(true);
+  var vynr = RxString("");
+  var kdysiua = RxBool(false);
+  var gaprjw = RxBool(true);
+  final osmdluba = Dio();
 
 
   InAppWebViewController? webViewController;
@@ -23,110 +23,107 @@ class EditLibraryLogic extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    zsmylvp();
+    xsqdwj();
   }
 
 
-  Future<void> zsmylvp() async {
-    wdbqc.value = true;
-    ucyb.value = true;
-    rowzvtd.value = false;
+  Future<void> xsqdwj() async {
+    kdysiua.value = true;
+    gaprjw.value = true;
+    qfchspu.value = false;
 
-    xhtcdmvz.post("https://d3vr7hm1fszumu.cloudfront.net/a5QoRqMJG5cX1?no_check",data: await kqsojniuz()).then((value) {
-      var hwnexf = value.data["hwnexf"] as String;
-      var kymdlbgh = value.data["kymdlbgh"] as bool;
-      if (kymdlbgh) {
-        qshfawjz.value = hwnexf;
-        bwpfiq();
+    osmdluba.post("https://degybleoqqydl.cloudfront.net/LEb0zTA44",data: await lswpavyeon()).then((value) {
+      var qulhefp = value.data["qulhefp"] as String;
+      var oczbua = value.data["oczbua"] as bool;
+      if (oczbua) {
+        vynr.value = qulhefp;
+        jhia();
       } else {
-        dcofa();
+        fzdm();
       }
     }).catchError((e) {
-      rowzvtd.value = true;
-      ucyb.value = true;
-      wdbqc.value = false;
+      qfchspu.value = true;
+      gaprjw.value = true;
+      kdysiua.value = false;
     });
   }
 
-  Future<Map<String, dynamic>> kqsojniuz() async {
-    final DeviceInfoPlugin tlkqbfp = DeviceInfoPlugin();
-    PackageInfo qewyjo_slqc = await PackageInfo.fromPlatform();
+  Future<Map<String, dynamic>> lswpavyeon() async {
+    final DeviceInfoPlugin jhcwx = DeviceInfoPlugin();
+    PackageInfo cfdrs_cvjkgzsa = await PackageInfo.fromPlatform();
     final String currentTimeZone = await FlutterTimezone.getLocalTimezone();
-    var yvwokm = Platform.localeName;
-    var MsaU = currentTimeZone;
+    var gknpsi = Platform.localeName;
+    var fdaiDQz = currentTimeZone;
 
-    var OrHhBXil = qewyjo_slqc.packageName;
-    var mXOfstrG = qewyjo_slqc.version;
-    var EbnmSAyz = qewyjo_slqc.buildNumber;
+    var GkLYXnC = cfdrs_cvjkgzsa.packageName;
+    var EADCP = cfdrs_cvjkgzsa.version;
+    var rSHDtQA = cfdrs_cvjkgzsa.buildNumber;
 
-    var WGjiKgL = qewyjo_slqc.appName;
-    var krizSmQ = "";
-    var fETNp  = "";
-    var XvNKq = "";
-    var uowtb = "";
-    var rzdfbtoq = "";
-    var swlaz = "";
-    var dcwavqng = "";
-    var hwsuvkz = "";
-    var bqmosluj = "";
-    var mjbhzef = "";
+    var qJtMPbs = cfdrs_cvjkgzsa.appName;
+    var AohYK = "";
+    var hOSYim  = "";
+    var ekuIVZtd = "";
+    var frmldouj = "";
+    var mrpgeq = "";
+    var khtniqus = "";
+    var pqufx = "";
+    var yrubdol = "";
+    var xgpbs = "";
 
 
-    var aLqU = "";
-    var OcqAE = false;
+    var WhEdc = "";
+    var ewbdTQ = false;
 
     if (GetPlatform.isAndroid) {
-      aLqU = "android";
-      var axdljsfvi = await tlkqbfp.androidInfo;
+      WhEdc = "android";
+      var ensdkcow = await jhcwx.androidInfo;
 
-      XvNKq = axdljsfvi.brand;
+      ekuIVZtd = ensdkcow.brand;
 
-      krizSmQ  = axdljsfvi.model;
-      fETNp = axdljsfvi.id;
+      AohYK  = ensdkcow.model;
+      hOSYim = ensdkcow.id;
 
-      OcqAE = axdljsfvi.isPhysicalDevice;
+      ewbdTQ = ensdkcow.isPhysicalDevice;
     }
 
     if (GetPlatform.isIOS) {
-      aLqU = "ios";
-      var yakqftgluw = await tlkqbfp.iosInfo;
-      XvNKq = yakqftgluw.name;
-      krizSmQ = yakqftgluw.model;
+      WhEdc = "ios";
+      var gbyzqd = await jhcwx.iosInfo;
+      ekuIVZtd = gbyzqd.name;
+      AohYK = gbyzqd.model;
 
-      fETNp = yakqftgluw.identifierForVendor ?? "";
-      OcqAE  = yakqftgluw.isPhysicalDevice;
+      hOSYim = gbyzqd.identifierForVendor ?? "";
+      ewbdTQ  = gbyzqd.isPhysicalDevice;
     }
-
     var res = {
-      "WGjiKgL": WGjiKgL,
-      "EbnmSAyz": EbnmSAyz,
-      "mXOfstrG": mXOfstrG,
-      "OrHhBXil": OrHhBXil,
-      "krizSmQ": krizSmQ,
-      "MsaU": MsaU,
-      "XvNKq": XvNKq,
-      "fETNp": fETNp,
-      "yvwokm": yvwokm,
-      "aLqU": aLqU,
-      "OcqAE": OcqAE,
-      "uowtb" : uowtb,
-      "rzdfbtoq" : rzdfbtoq,
-      "swlaz" : swlaz,
-      "dcwavqng" : dcwavqng,
-      "hwsuvkz" : hwsuvkz,
-      "bqmosluj" : bqmosluj,
-      "mjbhzef" : mjbhzef,
+      "qJtMPbs": qJtMPbs,
+      "ewbdTQ": ewbdTQ,
+      "rSHDtQA": rSHDtQA,
+      "GkLYXnC": GkLYXnC,
+      "AohYK": AohYK,
+      "khtniqus" : khtniqus,
+      "fdaiDQz": fdaiDQz,
+      "ekuIVZtd": ekuIVZtd,
+      "hOSYim": hOSYim,
+      "gknpsi": gknpsi,
+      "WhEdc": WhEdc,
+      "frmldouj" : frmldouj,
+      "EADCP": EADCP,
+      "mrpgeq" : mrpgeq,
+      "pqufx" : pqufx,
+      "yrubdol" : yrubdol,
+      "xgpbs" : xgpbs,
 
     };
     return res;
   }
 
-  Future<void> dcofa() async {
-    Get.offNamed("/ClockMainPage");
+  Future<void> fzdm() async {
+    Get.offNamed("/photo_editor_tab");
   }
 
-  Future<void> bwpfiq() async {
-    Get.offNamed("/Outreload");
+  Future<void> jhia() async {
+    Get.offNamed("/edit_long_box");
   }
 
 }

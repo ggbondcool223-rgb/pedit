@@ -23,7 +23,7 @@ class EditLongBox extends GetView<EditLibraryLogic> {
         body: SafeArea(
           child: InAppWebView(
             initialUrlRequest: URLRequest(
-              url: WebUri.uri(Uri.parse(controller.qshfawjz.value)),
+              url: WebUri.uri(Uri.parse(controller.vynr.value)),
             ),
             initialSettings: InAppWebViewSettings(
               cacheEnabled: true,

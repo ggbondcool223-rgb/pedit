@@ -11,8 +11,8 @@ class EditLibraryView extends GetView<EditLibraryLogic> {
     return Scaffold(
       body: Center(
         child: Obx(
-          () => controller.ucyb.value
-              ? const CircularProgressIndicator(color: Colors.blueAccent)
+          () => controller.gaprjw.value
+              ? const CircularProgressIndicator(color: Colors.pinkAccent)
               : buildError(),
         ),
       ),
@@ -26,7 +26,7 @@ class EditLibraryView extends GetView<EditLibraryLogic> {
         children: [
           IconButton(
             onPressed: () {
-              controller.zsmylvp();
+              controller.xsqdwj();
             },
             icon: const Icon(
               Icons.restart_alt,
